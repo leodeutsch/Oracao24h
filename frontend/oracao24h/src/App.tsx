@@ -1,15 +1,21 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import Home from './pages/Home';
-import PrayerPeriod from './pages/PrayerPeriod';
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { ThemeProvider } from "styled-components";
+import Home from "./pages/Home";
+import PrayerPeriod from "./pages/PrayerPeriod";
+import { GlobalStyles } from "./styles/global";
+import { theme } from "./styles/theme";
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/period/:periodId" element={<PrayerPeriod />} />
-      </Routes>
-    </BrowserRouter>
+    <ThemeProvider theme={theme}>
+      <GlobalStyles />
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/period/:periodId" element={<PrayerPeriod />} />
+        </Routes>
+      </BrowserRouter>
+    </ThemeProvider>
   );
 }
 
