@@ -2,11 +2,9 @@ package com.douglas.oracao24h.period;
 
 import java.time.LocalDate;
 import java.util.function.Function;
-
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.stereotype.Component;
-
 import lombok.RequiredArgsConstructor;
 
 @Component
@@ -26,6 +24,14 @@ public class PrayerPeriodFunctions {
       return new CreatePeriodResponse(createdPeriod.getPeriodId(), msg);
     };
   }
+
+  @Bean
+  public Function<DeletePeriodRequest, DeletePeriodResponse> deletePeriod() {
+    return request -> {
+      service.deletePeriod(request.periodId());
+      return new DeletePeriodResponse("Período deletado com sucesso");
+    };
+  }
 }
 
 record CreatePeriodRequest(String churchName, String prayerReasons, LocalDate startDate,
@@ -34,3 +40,6 @@ record CreatePeriodRequest(String churchName, String prayerReasons, LocalDate st
 
 record CreatePeriodResponse(String periodId, String message) {
 }
+
+record DeletePeriodRequest(String periodId) {}
+record DeletePeriodResponse(String message) {}

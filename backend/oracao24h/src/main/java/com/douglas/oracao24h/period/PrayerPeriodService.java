@@ -1,15 +1,15 @@
 package com.douglas.oracao24h.period;
 
 import java.time.LocalDate;
-
 import org.springframework.stereotype.Service;
-
+import com.douglas.oracao24h.periodWithTimes.Oracao24hRowRepository;
 import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
 public class PrayerPeriodService {
   private final PrayerPeriodRepository repository;
+  private final Oracao24hRowRepository oracao24hRowRepository;
 
   public PrayerPeriodModel createPeriod(String churchName, String prayerReason, LocalDate startDate,
       LocalDate endDate) {
@@ -28,5 +28,9 @@ public class PrayerPeriodService {
     long periodId = System.currentTimeMillis();
     String pk = "PERIOD#" + periodId;
     return pk;
+  }
+
+  public void deletePeriod(String periodId) {
+    oracao24hRowRepository.deleteAllByPeriodId(periodId);
   }
 }
